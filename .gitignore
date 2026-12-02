@@ -1,0 +1,31 @@
+# Generated build directories
+/build/
+/debug/
+/release/
+/cmake-build-*/
+
+# Firmware and linker output in the project root
+/*.elf
+/*.axf
+/*.hex
+/*.bin
+/*.map
+
+# Local CMake configuration and generated metadata
+/CMakeUserPresets.json
+/CMakeCache.txt
+/CMakeFiles/
+/compile_commands.json
+/build.ninja
+/.ninja_deps
+/.ninja_log
+/cmake_install.cmake
+
+# Local caches and operating-system metadata
+.cache/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+Desktop.ini
+introduce.md

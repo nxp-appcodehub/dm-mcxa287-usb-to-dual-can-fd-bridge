@@ -1,0 +1,16 @@
+{
+  "version": "25.3",
+  "toolchainPath": "C:/NXP/MCUXpressoIDE_25.6.136/ide/tools",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "cmake-freestanding",
+  "projectName": "dm_mcxa287_usb_cdc_to_dual_can",
+  "sdk": {
+    "version": "26.6.0",
+    "path": "c:\\_DDM\\sdk_repo\\frdm_mcxa287",
+    "boardId": "frdmmcxa287",
+    "deviceId": "MCXA287",
+    "coreId": "cm33_core0"
+  }
+}

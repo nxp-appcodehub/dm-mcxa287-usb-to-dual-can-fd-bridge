@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>MCX USB to CAN</title>
+<style>
+:root{--ink:#172325;--muted:#617073;--line:#d8e0df;--paper:#fff;--wash:#f3f6f5;--green:#006f54;--green-wash:#e5f3ed;--blue:#285ab5;--blue-wash:#eaf0fc;--red:#b13439;--amber:#946018;--mono:"Cascadia Code","Consolas",monospace;--font:"Bahnschrift","Aptos",sans-serif}
+*{box-sizing:border-box;letter-spacing:0}body{margin:0;color:var(--ink);background:var(--wash);font:14px/1.45 var(--font);background-image:linear-gradient(90deg,transparent 31px,#17232504 32px),linear-gradient(transparent 31px,#17232504 32px);background-size:32px 32px}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select,textarea{border:1px solid var(--line);border-radius:4px;background:var(--paper)}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;font-weight:600;white-space:nowrap}button:hover:enabled{background:#edf2f0;border-color:#aabbb5}button:disabled,select:disabled,input:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}svg.icon{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.sprite{position:absolute;width:0;height:0;overflow:hidden}.shell{max-width:1536px;margin:auto;padding:0 36px}.masthead{background:#fff;border-bottom:1px solid var(--line)}.masthead .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:86px}.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-mark{background:var(--ink);color:#fff;width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:4px}.brand-mark svg{width:27px;height:27px}h1{font-size:25px;line-height:1.1;margin:0;font-weight:650}.eyebrow{font:10px/1.4 var(--mono);color:var(--muted);margin:7px 0 0;text-transform:uppercase}.header-state{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;background:#a9b5b3;display:inline-block;flex:none}.dot.online{background:var(--green);box-shadow:0 0 0 3px #006f5412}.banner{padding:10px 14px;border:1px solid #e8cfaa;border-left:3px solid var(--amber);background:#fff6e8;color:#704b18;margin-top:18px;font-size:13px}.banner[hidden]{display:none}.overview{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-top:28px;padding-bottom:20px}.section-kicker{font:11px var(--mono);text-transform:uppercase;color:var(--muted);margin:0 0 6px}.overview h2{font-size:21px;font-weight:600;margin:0}.global-counters{display:flex;gap:28px}.counter-label{font:10px var(--mono);color:var(--muted);display:block;text-transform:uppercase}.global-number{font:25px/1.3 var(--mono);font-variant-numeric:tabular-nums}.channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.channel{--accent:var(--green);--accent-wash:var(--green-wash);padding:20px 24px 24px;min-width:0;border-top:3px solid var(--accent)}.channel[data-channel="1"]{--accent:var(--blue);--accent-wash:var(--blue-wash);border-left:1px solid var(--line)}.channel-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}.channel-number{font:12px var(--mono);color:var(--accent);background:var(--accent-wash);padding:4px 6px}.channel h3{margin:0;font-size:19px;font-weight:600}.channel-status{margin-left:auto;font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted)}.connection{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.connection select{width:100%;min-width:0;height:38px;padding:0 10px;font-size:12px}.connect{background:var(--ink);border-color:var(--ink);color:#fff;min-width:116px}.connect:hover:enabled{background:#354347;color:#fff}.connect.connected{color:var(--red);background:#fff;border-color:#e9bec1}.bus-line{display:flex;align-items:center;gap:10px;margin:14px 0 18px;font:10px var(--mono);color:var(--muted)}.bus-line .rail{flex:1;position:relative;height:9px;border-top:1px solid #cad6d1;border-bottom:1px solid #cad6d1}.rail:after{content:"";position:absolute;width:20%;height:2px;top:2px;background:var(--accent);opacity:.2;left:40%;transition:opacity .15s}.channel.activity .rail:after{opacity:1}.config{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field>span,.field>label{font-size:11px;color:var(--muted)}select,input{height:36px;padding:6px 9px;width:100%;min-width:0}input,textarea{font-family:var(--mono);font-size:12px}textarea{width:100%;resize:vertical;min-height:70px;max-height:180px;padding:10px;line-height:1.6;overflow-wrap:anywhere}.segmented{height:36px;display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;flex:none}.segmented label{position:relative;flex:1;text-align:center;cursor:pointer;font-size:12px;display:grid;place-items:center;padding:0 9px}.segmented input{position:absolute;opacity:0;width:1px;height:1px}.segmented label:has(input:checked){background:var(--accent-wash,var(--green-wash));color:var(--accent,var(--green));font-weight:600}.segmented label:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:-2px}.segmented label:has(input:disabled){opacity:.5;cursor:default}.transmit{margin-top:20px;padding-top:16px;border-top:1px solid #e8eeec}.tx-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}.tx-head h4{font-size:13px;font-weight:600;margin:0}.check{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;cursor:pointer}.check input{width:15px;height:15px;accent-color:var(--accent)}.frame-fields{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px;gap:10px;margin-bottom:10px}.readout{display:flex;align-items:center;height:36px;border-bottom:1px solid var(--line);font:13px var(--mono);font-variant-numeric:tabular-nums}.tx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.tx-counts{display:flex;gap:16px;font:10px var(--mono);color:var(--muted)}.tx-counts b{font-weight:400;color:var(--ink)}.send{color:var(--accent);border-color:var(--accent);min-width:94px}.channel-message{min-height:32px;font-size:11px;color:var(--muted);margin:8px 0 0;overflow-wrap:anywhere}.channel-message.error{color:var(--red)}.trace{margin-top:28px;border-top:1px solid var(--line);background:#fff}.trace-title{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px 12px}.trace-title h2{margin:0;font-size:17px;font-weight:600}.trace-state{display:flex;align-items:center;gap:7px;color:var(--muted);font:10px var(--mono)}.trace-state.paused{color:var(--amber)}.toolbar{display:flex;align-items:center;gap:10px;padding:0 18px 14px;flex-wrap:wrap}.tabs{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:4px;padding:2px}.tabs button{border:0;min-height:28px;padding:4px 10px;border-radius:2px;background:transparent;font-size:11px}.tabs button[aria-pressed="true"]{background:#edf1ef;color:#142e23}.filter{width:90px;font-size:12px}.search-wrap{position:relative;flex:1;min-width:130px}.search-wrap .icon{position:absolute;top:10px;left:10px;color:var(--muted);width:15px;height:15px}.search-wrap input{padding-left:32px}.icon-button{width:36px;height:36px;padding:0;flex:none}.trace-table{overflow:auto;max-height:430px;min-height:240px;border-top:1px solid var(--line);overscroll-behavior:contain}.trace table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:670px;font:11px/1.5 var(--mono)}th{text-align:left;padding:9px 14px;position:sticky;top:0;background:#f4f7f5;z-index:1;font-size:10px;font-weight:400;color:var(--muted);border-bottom:1px solid var(--line)}td{border-bottom:1px solid #edf1ef;padding:7px 14px;vertical-align:top;overflow-wrap:anywhere}tbody tr:hover{background:#f7faf9}.time-col{width:112px}.channel-col{width:78px}.direction-col{width:58px}.type-col{width:72px}.id-col{width:104px}.dlc-col{width:48px}.bytes-col{width:56px}.tag-channel-0{color:var(--green)}.tag-channel-1{color:var(--blue)}.direction-rx{color:var(--green)}.direction-tx{color:var(--blue)}.payload{white-space:normal;word-spacing:3px}.empty{text-align:center;height:220px;color:var(--muted);vertical-align:middle;font:12px var(--font)}.trace-footer{display:flex;justify-content:space-between;gap:10px;padding:10px 18px;font:10px var(--mono);color:var(--muted);border-top:1px solid var(--line)}footer.shell{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:24px;color:var(--muted);font:10px var(--mono)}@media(min-width:1450px){.shell{padding-left:48px;padding-right:48px}.channel{padding:22px 28px}}@media(max-width:900px){.shell{padding-left:20px;padding-right:20px}.channel{padding:18px 16px}.config{grid-template-columns:1fr 1fr}.config .mode-field{grid-column:1/-1}.global-counters{gap:16px}.frame-fields{grid-template-columns:minmax(0,1fr) 54px 54px}}@media(max-width:660px){.shell{padding-left:14px;padding-right:14px}.masthead .shell{min-height:78px;gap:8px}.brand{gap:10px}.brand-mark{width:36px;height:36px}h1{font-size:20px}.eyebrow{font-size:9px}.header-state{font-size:10px}.header-state .state-text{max-width:72px;text-align:right}.overview{padding-top:22px;gap:12px}.overview h2{font-size:18px}.global-counters{gap:16px}.global-number{font-size:21px}.counter-label{font-size:9px}.channels{grid-template-columns:1fr}.channel{padding:18px}.channel[data-channel="1"]{border-left:0;border-top:3px solid var(--blue)}.config{grid-template-columns:1fr 1fr 1fr}.config .mode-field{grid-column:auto}.trace{margin-top:22px}.toolbar{gap:7px;padding-left:12px;padding-right:12px}.search-wrap{order:2;min-width:100%;flex-basis:100%}.tabs{margin-right:auto}.filter{width:74px}.trace-title{padding-left:12px;padding-right:12px}.trace-footer{padding-left:12px;padding-right:12px}.header-state .dot{display:none}}@media(prefers-reduced-motion:no-preference){main{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+<style>
+.connect{width:128px;min-width:128px}
+.config-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.configuration-status{font-size:11px;color:var(--muted)}
+.configuration-status.pending{color:var(--amber)}
+.rate-warning{margin:8px 0 0;color:var(--amber);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.apply-config{min-width:128px}
+.tx-foot{flex-wrap:wrap}
+.send-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:264px;max-width:100%}
+.send-actions .send{min-width:0;padding:7px 8px;font-size:12px}
+.send-fd{background:var(--accent-wash)}
+.overview-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.refresh-ports{width:36px;height:36px;flex:none}
+.refresh-ports[aria-busy="true"] .icon{animation:refresh-spin .9s linear infinite}
+.refresh-status{min-height:20px;margin:0 0 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.refresh-status.error{color:var(--red)}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.refresh-ports[aria-busy="true"] .icon{animation:none}}
+@media(max-width:380px){.config{grid-template-columns:1fr 1fr}.config .mode-field{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-usb" viewBox="0 0 24 24"><circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5m-2 0h2v2M10 8v7m-5 0h5m5-5h5v5h-5z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5m-3-9V2m6 6V2M7 8h10v4a5 5 0 0 1-10 0Z"/></symbol>
+<symbol id="i-unplug" viewBox="0 0 24 24"><path d="m19 5 3-3M2 22l3-3M6.3 20.3l-2.6-2.6a2.4 2.4 0 0 1 0-3.4l3-3 6 6-3 3a2.4 2.4 0 0 1-3.4 0Zm11.4-16.6 2.6 2.6a2.4 2.4 0 0 1 0 3.4l-3 3-6-6 3-3a2.4 2.4 0 0 1 3.4 0ZM11 7l-2 2m8 2-2 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="3" width="4" height="18" rx="1"/><rect x="15" y="3" width="4" height="18" rx="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14H6L5 6m4 0V3h6v3m-5 4v7m4-7v7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8m0-5v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16m5 0H3v5"/></symbol>
+</svg>
+<header class="masthead"><div class="shell"><div class="brand"><div class="brand-mark"><svg class="icon"><use href="#i-usb"/></svg></div><div><h1>MCX USB to CAN</h1><p class="eyebrow">FRDM-MCXA287 &nbsp;/&nbsp; DUAL CDC</p></div></div><div class="header-state"><span class="dot" id="global-dot"></span><span class="state-text" id="global-state">No ports connected</span></div></div></header>
+<main class="shell">
+<div class="banner" id="support-message" role="alert" hidden></div>
+<section class="overview" aria-label="Session summary"><div><p class="section-kicker">Interface / 01</p><h2>Channel workspace</h2></div><div class="overview-actions"><div class="global-counters"><div><span class="counter-label">Received</span><span class="global-number" id="total-rx">0</span></div><div><span class="counter-label">Submitted</span><span class="global-number" id="total-tx">0</span></div></div><button type="button" class="icon-button refresh-ports" id="refresh-ports" title="Refresh CDC ports" aria-label="Refresh CDC ports" aria-busy="false" disabled><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button></div></section>
+<p class="refresh-status" id="refresh-status" role="status" aria-live="polite"></p>
+<section class="channels" id="channels" aria-label="CAN channels"></section>
+<section class="trace" aria-labelledby="trace-heading"><div class="trace-title"><h2 id="trace-heading">Traffic trace</h2><span class="trace-state" id="trace-state"><span class="dot online"></span><span>LIVE</span></span></div><div class="toolbar"><div class="tabs" role="group" aria-label="Trace channel"><button type="button" data-trace-channel="all" aria-pressed="true">All</button><button type="button" data-trace-channel="0" aria-pressed="false">CAN0</button><button type="button" data-trace-channel="1" aria-pressed="false">CAN1</button></div><select class="filter" id="direction-filter" aria-label="Trace direction"><option value="all">Rx + Tx</option><option value="Rx">Rx</option><option value="Tx">Tx</option></select><label class="search-wrap"><svg class="icon"><use href="#i-search"/></svg><input id="trace-search" type="search" placeholder="Filter ID or data" aria-label="Filter trace by ID or data"></label><button type="button" class="icon-button" id="pause-trace" title="Pause display" aria-label="Pause display" aria-pressed="false"><svg class="icon"><use href="#i-pause"/></svg></button><button type="button" class="icon-button" id="clear-trace" title="Clear trace" aria-label="Clear trace"><svg class="icon"><use href="#i-trash"/></svg></button><button type="button" class="icon-button" id="export-trace" title="Export filtered trace as CSV" aria-label="Export filtered trace as CSV"><svg class="icon"><use href="#i-download"/></svg></button></div><div class="trace-table" tabindex="0" aria-label="Traffic records"><table><thead><tr><th class="time-col" scope="col">TIME / ms</th><th class="channel-col" scope="col">CHANNEL</th><th class="direction-col" scope="col">DIR</th><th class="type-col" scope="col">FORMAT</th><th class="id-col" scope="col">ID / hex</th><th class="dlc-col" scope="col">DLC</th><th class="bytes-col" scope="col">BYTES</th><th scope="col">DATA / hex</th></tr></thead><tbody id="trace-rows"><tr><td class="empty" colspan="8">No traffic</td></tr></tbody></table></div><div class="trace-footer"><span id="retained-count">0 retained / 2,000 max</span><span id="invalid-count">0 invalid reports</span></div></section>
+</main>
+<footer class="shell"><span>1FC9:00A3 &nbsp; / &nbsp; USB CDC ACM</span><span id="context-state">Web Serial</span></footer>
+<template id="channel-template"><section class="channel"><div class="channel-head"><span class="channel-number"></span><h3></h3><span class="channel-status" role="status"><span class="dot"></span><span class="status-text">Disconnected</span></span></div><div class="connection"><select class="port-select" aria-label="CDC device"><option value="">Choose CDC port</option></select><button type="button" class="connect"><svg class="icon"><use href="#i-plug"/></svg><span>Connect</span></button></div><div class="bus-line"><span class="cdc-name"></span><span class="rail"></span><span class="can-name"></span></div><div class="config"><label class="field"><span>Arbitration rate</span><select class="nominal"><option value="100000">100 kbit/s</option><option value="250000">250 kbit/s</option><option value="500000" selected>500 kbit/s</option><option value="800000">800 kbit/s</option><option value="1000000">1 Mbit/s</option></select></label><label class="field"><span>Data rate</span><select class="data-rate" disabled><option value="2000000">2 Mbit/s</option><option value="4000000">4 Mbit/s</option></select></label><div class="field mode-field"><span>CAN mode</span><div class="segmented"><label><input class="mode" type="radio" value="classic" checked>Classic</label><label><input class="mode" type="radio" value="fd">FD</label></div></div></div><form class="transmit"><div class="tx-head"><h4>Transmit</h4><label class="check"><input class="extended" type="checkbox">Extended ID</label></div><div class="frame-fields"><label class="field"><span>Identifier / hex</span><input class="identifier" value="123" maxlength="10" spellcheck="false" autocomplete="off" aria-label="CAN identifier"></label><div class="field"><span>DLC</span><output class="readout dlc">8</output></div><div class="field"><span>Bytes</span><output class="readout bytes">8</output></div></div><label class="field"><span>Payload / hex</span><textarea class="payload-input" spellcheck="false" autocomplete="off" aria-label="CAN payload">11 22 33 44 55 66 77 88</textarea></label><div class="tx-foot"><span class="tx-counts"><span>RX <b class="rx-count">0</b></span><span>TX <b class="tx-count">0</b></span></span><button type="submit" class="send" disabled><svg class="icon"><use href="#i-send"/></svg>Send</button></div></form><p class="channel-message" role="status"></p></section></template>
+<script id="protocol-script">
+"use strict";
+const DLC_LENGTHS = Object.freeze([0,1,2,3,4,5,6,7,8,12,16,20,24,32,48,64]);
+const NOMINAL_RATES = [100000,250000,500000,800000,1000000];
+const DATA_RATES = [2000000,4000000,5000000,8000000,10000000];
+const HEX = /^[0-9a-f]+$/i;
+const encoder = new TextEncoder();
+
+function encodeConfiguration(settings) {
+  if (!NOMINAL_RATES.includes(settings.nominalRate) || !DATA_RATES.includes(settings.dataRate)) throw new Error("Unsupported bit rate.");
+  return `MCXCAN${settings.nominalRate}${settings.fd ? "FD" : "SD"}${settings.dataRate}${settings.extended ? "E" : "N"}`;
+}
+function configurationKey(settings){return encodeConfiguration({...settings,extended:false});}
+function encodeFrame(settings) {
+  const identifier = String(settings.identifier).trim().replace(/^0x/i, "");
+  const payload = String(settings.payload).replace(/\s+/g, "").toUpperCase();
+  if (!/^[0-9a-f]{1,8}$/i.test(identifier)) throw new Error("Enter a hexadecimal CAN identifier.");
+  const id = parseInt(identifier,16);
+  if (id > (settings.extended ? 0x1fffffff : 0x7ff)) throw new Error(settings.extended ? "Extended ID exceeds 1FFFFFFF." : "Standard ID exceeds 7FF.");
+  if (payload.length % 2 || (payload && !HEX.test(payload))) throw new Error("Payload requires complete hexadecimal byte pairs.");
+  const length = payload.length / 2;
+  const dlc = DLC_LENGTHS.indexOf(length);
+  if (dlc < 0 || (!settings.fd && length > 8)) throw new Error(settings.fd ? "CAN FD length must be 0-8, 12, 16, 20, 24, 32, 48 or 64 bytes." : "Classic CAN allows 0-8 bytes.");
+  const normalized = id.toString(16).toUpperCase().padStart(settings.extended ? 8 : 3,"0");
+  return {id:normalized, extended:!!settings.extended, fd:!!settings.fd, dlc, length, payload,
+    wire:`${settings.fd ? "FD" : ""}${settings.extended ? "e" : "s"}${normalized}${dlc.toString(16).toUpperCase()}${payload}\n`};
+}
+function decodeReport(line) {
+  const fd = line.startsWith("FD");
+  const body = fd ? line.slice(2) : line;
+  if (body[0] !== "s" && body[0] !== "e") throw new Error("Invalid frame type.");
+  const extended = body[0] === "e";
+  const digits = extended ? 8 : 3;
+  if (body.length < digits + 2 || !HEX.test(body.slice(1))) throw new Error("Invalid hexadecimal report.");
+  const id = body.slice(1,digits+1).toUpperCase();
+  const dlc = parseInt(body[digits+1],16);
+  const payload = body.slice(digits+2).toUpperCase();
+  if (parseInt(id,16) > (extended ? 0x1fffffff : 0x7ff) || (!fd && dlc > 8) || payload.length !== DLC_LENGTHS[dlc]*2) throw new Error("Invalid report length or ID.");
+  return {id, extended, fd, dlc, length:DLC_LENGTHS[dlc], payload};
+}
+class ReportDecoder {
+  constructor(){this.line="";this.dropping=false;this.invalid=0;}
+  feed(data){
+    const frames=[];
+    for (const byte of data) {
+      if (byte === 13 || byte === 10) {
+        if (this.line && !this.dropping) {
+          const identity=/^#CAN([01])$/.exec(this.line);
+          if (identity) this.onIdentity?.(Number(identity[1]));
+          else try {frames.push(decodeReport(this.line));} catch {this.invalid++;}
+        }
+        this.line="";this.dropping=false;
+      } else if (!this.dropping) {
+        if (this.line.length >= 140) {this.line="";this.dropping=true;this.invalid++;}
+        else this.line+=String.fromCharCode(byte);
+      }
+    }
+    return frames;
+  }
+}
+function csvCell(value){return '"'+String(value).replaceAll('"','""')+'"';}
+function makeCsv(records){
+  const rows=[["time_ms","channel","direction","format","id_hex","dlc","bytes","data_hex"]];
+  for (const record of records) rows.push([record.time.toFixed(3),`CAN${record.channel}`,record.direction,record.fd?"FD":"Classic",record.id,record.dlc,record.length,record.payload]);
+  return rows.map(row=>row.map(csvCell).join(",")).join("\r\n")+"\r\n";
+}
+function withTimeout(promise, milliseconds, message){
+  let timer;
+  return Promise.race([promise,new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error(message)),milliseconds);})]).finally(()=>clearTimeout(timer));
+}
+</script>
+<script id="app-script">
+"use strict";
+const serial = navigator.serial;
+const supported = !!serial && window.isSecureContext;
+const ports = new Map();
+const portIds = new WeakMap();
+const preferredChannels = new WeakMap();
+const autoConnectAttempted = new WeakSet();
+const disconnectedPorts = new WeakSet();
+let discoveryTask=null;
+let discoveryQueued=false;
+let discoveryRetryQueued=false;
+let refreshingPorts=false;
+let nextPortId=1;
+const channels=[];
+let records=[];
+let traceChannel="all";
+let displayPaused=false;
+let traceScheduled=false;
+const startedAt=performance.now();
+const total={rx:0,tx:0};
+
+function addPort(port){
+  let id=portIds.get(port);
+  if (!id){id=String(nextPortId++);portIds.set(port,id);}
+  ports.set(id,port);
+  return id;
+}
+function refreshPortOptions(){
+  for (const channel of channels) {
+    const select=channel.element.querySelector(".port-select");
+    const preferred=[...ports].find(([,port])=>preferredChannels.get(port)===channel.index);
+    const selected=channel.port ? portIds.get(channel.port) : preferred?.[0] || select.value;
+    select.replaceChildren(new Option("Choose CDC port",""));
+    for (const [id,port] of ports) {
+      const info=port.getInfo();
+      const identity=preferredChannels.get(port);
+      const name=identity===undefined?`Port ${id}`:`CDC${identity+1}`;
+      const label=`${name} (${(info.usbVendorId||0).toString(16).toUpperCase().padStart(4,"0")}:${(info.usbProductId||0).toString(16).toUpperCase().padStart(4,"0")})`;
+      const option=new Option(label,id);
+      option.disabled=channels.some(other=>other!==channel && other.port===port)||(preferredChannels.has(port)&&preferredChannels.get(port)!==channel.index);
+      select.add(option);
+      if(id===selected&&!option.disabled)select.value=id;
+    }
+  }
+}
+function isDualCdcPort(port){
+  const info=port?.getInfo?.();
+  return info?.usbVendorId===0x1fc9 && info.usbProductId===0x00a3;
+}
+async function autoConnectPorts(grantedPorts){
+  const matching=grantedPorts.filter(port=>isDualCdcPort(port)&&port.connected!==false&&!disconnectedPorts.has(port));
+  const jobs=[];
+  for(const port of matching){
+    if(autoConnectAttempted.has(port)||channels.some(channel=>channel.port===port))continue;
+    const preferred=preferredChannels.get(port);
+    let channel;
+    if(preferred!==undefined){
+      channel=channels[preferred];
+      if(channel.phase!=="disconnected")continue;
+    }else{
+      if(matching.length>2){
+        for(const candidate of channels)if(candidate.phase==="disconnected")candidate.message("Multiple matching CDC devices. Select ports manually.");
+        continue;
+      }
+      channel=channels.find(candidate=>candidate.phase==="disconnected"&&!matching.some(other=>other!==port&&preferredChannels.get(other)===candidate.index));
+    }
+    if(!channel)continue;
+    autoConnectAttempted.add(port);
+    jobs.push(channel.connect(port));
+  }
+  await Promise.all(jobs);
+}
+async function discoverPorts(retryDisconnected=false){
+  if(!supported)return;
+  if(retryDisconnected)discoveryRetryQueued=true;
+  discoveryQueued=true;
+  if(discoveryTask)return discoveryTask;
+  discoveryTask=(async()=>{
+    let granted;
+    do{
+      discoveryQueued=false;
+      const retry=discoveryRetryQueued;
+      discoveryRetryQueued=false;
+      granted=await serial.getPorts();
+      for(const [id,port] of ports){
+        if((!granted.includes(port)||port.connected===false||disconnectedPorts.has(port))&&!channels.some(channel=>channel.port===port))ports.delete(id);
+      }
+      for(const port of granted){
+        const info=port.getInfo();
+        if(port.connected!==false&&!disconnectedPorts.has(port)){
+          if(info.usbVendorId===0x1fc9&&[0x00a3,0x0094].includes(info.usbProductId))addPort(port);
+          if(retry&&isDualCdcPort(port)&&!channels.some(channel=>channel.port===port))autoConnectAttempted.delete(port);
+        }
+      }
+      refreshPortOptions();
+      await autoConnectPorts(granted);
+    }while(discoveryQueued);
+    return granted;
+  })();
+  try{return await discoveryTask;}finally{discoveryTask=null;}
+}
+async function refreshPorts(){
+  if(!supported||refreshingPorts)return;
+  const button=document.querySelector("#refresh-ports");
+  const status=document.querySelector("#refresh-status");
+  refreshingPorts=true;
+  button.disabled=true;button.setAttribute("aria-busy","true");
+  status.classList.remove("error");status.textContent="Refreshing CDC ports...";
+  try{
+    const granted=await discoverPorts(true);
+    const matching=granted.filter(port=>isDualCdcPort(port)&&port.connected!==false&&!disconnectedPorts.has(port));
+    const connected=channels.filter(channel=>channel.phase==="connected").length;
+    status.textContent=!matching.length?"No authorized bridge ports found.":
+      connected?`${connected} / 2 CDC ports open.`:
+      matching.length>2?"Multiple bridge ports found. Select ports manually.":"No CDC ports opened. Check the channel messages.";
+  }catch(error){
+    status.textContent=`Refresh failed: ${error.message}`;status.classList.add("error");
+  }finally{
+    refreshingPorts=false;
+    button.disabled=!supported;button.setAttribute("aria-busy","false");
+  }
+}
+function scheduleTrace(){
+  if (traceScheduled || displayPaused) return;
+  traceScheduled=true;
+  requestAnimationFrame(()=>{traceScheduled=false;if(!displayPaused)renderTrace();});
+}
+function appendRecord(channel,direction,frame){
+  records.push({...frame,channel:channel.index,direction,time:performance.now()-startedAt});
+  if(records.length>2000)records.splice(0,records.length-2000);
+  channel.element.classList.add("activity");
+  clearTimeout(channel.activityTimer);
+  channel.activityTimer=setTimeout(()=>channel.element.classList.remove("activity"),120);
+  if(direction==="Rx"){channel.rx++;total.rx++;}else{channel.tx++;total.tx++;}
+  channel.element.querySelector(".rx-count").textContent=channel.rx.toLocaleString("en-US");
+  channel.element.querySelector(".tx-count").textContent=channel.tx.toLocaleString("en-US");
+  document.querySelector("#total-rx").textContent=total.rx.toLocaleString("en-US");
+  document.querySelector("#total-tx").textContent=total.tx.toLocaleString("en-US");
+  scheduleTrace();
+}
+function filteredRecords(){
+  const direction=document.querySelector("#direction-filter").value;
+  const search=document.querySelector("#trace-search").value.replace(/\s+/g,"").toUpperCase();
+  return records.filter(record=>(traceChannel==="all"||String(record.channel)===traceChannel) && (direction==="all"||record.direction===direction) && (!search||record.id.includes(search)||record.payload.includes(search)));
+}
+function renderTrace(){
+  const selected=filteredRecords();
+  const fragment=document.createDocumentFragment();
+  for(const record of selected.slice(-300).reverse()){
+    const row=document.createElement("tr");
+    const values=[record.time.toFixed(3),`CAN${record.channel}`,record.direction,record.fd?"FD":"Classic",record.id,record.dlc,record.length,record.payload.match(/.{2}/g)?.join(" ")||""];
+    values.forEach((value,index)=>{const cell=document.createElement("td");cell.textContent=value;if(index===1)cell.className=`tag-channel-${record.channel}`;if(index===2)cell.className=`direction-${record.direction.toLowerCase()}`;if(index===7)cell.className="payload";row.append(cell);});
+    fragment.append(row);
+  }
+  if(!selected.length){const row=document.createElement("tr");const cell=document.createElement("td");cell.colSpan=8;cell.className="empty";cell.textContent=records.length?"No matching frames":"No traffic";row.append(cell);fragment.append(row);}
+  document.querySelector("#trace-rows").replaceChildren(fragment);
+  document.querySelector("#retained-count").textContent=`${records.length.toLocaleString("en-US")} retained / 2,000 max`+(selected.length>300?` / latest 300 shown`:"");
+  document.querySelector("#invalid-count").textContent=`${channels.reduce((sum,channel)=>sum+channel.invalidReports,0).toLocaleString("en-US")} invalid reports`;
+  document.querySelector("#export-trace").disabled=selected.length===0;
+}
+function updateGlobalState(){
+  const count=channels.filter(channel=>channel.phase==="connected").length;
+  document.querySelector("#global-state").textContent=count?`${count} / 2 ports open`:"No ports connected";
+  document.querySelector("#global-dot").classList.toggle("online",count>0);
+}
+
+class Channel {
+  constructor(index){
+    this.index=index;this.phase="disconnected";this.port=null;this.reader=null;this.writer=null;this.readTask=null;this.closeTask=null;this.opened=false;this.stopping=false;this.sending=false;this.epoch=0;this.rx=0;this.tx=0;this.invalidReports=0;
+    this.configuredFd=null;
+    this.submittedConfiguration=null;this.applying=false;
+    const fragment=document.querySelector("#channel-template").content.cloneNode(true);
+    this.element=fragment.querySelector(".channel");this.element.dataset.channel=index;
+    this.element.querySelector("h3").textContent=`CAN${index}`;
+    this.element.querySelector(".channel-number").textContent=`0${index+1}`;
+    this.element.querySelector(".cdc-name").textContent=`CDC${index+1}`;
+    this.element.querySelector(".can-name").textContent=`CAN ${index}`;
+    this.element.querySelector(".port-select").setAttribute("aria-label",`CAN${index} CDC device`);
+    this.element.querySelectorAll(".mode").forEach(input=>input.name=`mode-${index}`);
+    this.element.querySelector(".identifier").value=index?"456":"123";
+    const dataRateSelect=this.element.querySelector(".data-rate");
+    dataRateSelect.add(new Option("5 Mbit/s","5000000"));
+    const experimentalRate=new Option("8 Mbit/s *","8000000");
+    experimentalRate.title="Requires the fitted TJA1462A transceiver, suitable supply and a validated bus; current high-rate operation is under diagnosis.";
+    dataRateSelect.add(experimentalRate);
+    const experimental10Rate=new Option("10 Mbit/s *","10000000");
+    experimental10Rate.title="Experimental override; exceeds the MCU SDK and TJA1462A 8 Mbit/s declarations.";
+    dataRateSelect.add(experimental10Rate);
+    const configActions=document.createElement("div");
+    configActions.className="config-actions";
+    configActions.innerHTML='<span class="configuration-status" role="status">Not submitted</span><button type="button" class="apply-config" disabled><svg class="icon"><use href="#i-check"/></svg>Apply</button>';
+    this.element.querySelector(".config").after(configActions);
+    const rateWarning=document.createElement("p");
+    rateWarning.className="rate-warning";rateWarning.hidden=true;rateWarning.setAttribute("role","status");
+    configActions.after(rateWarning);
+    this.element.querySelector(".apply-config").addEventListener("click",()=>this.applyConfiguration());
+    const classicButton=this.element.querySelector(".send");
+    classicButton.dataset.sendMode="classic";
+    classicButton.lastChild.textContent="Send Classic";
+    const fdButton=classicButton.cloneNode(true);
+    fdButton.dataset.sendMode="fd";
+    fdButton.classList.add("send-fd");
+    fdButton.lastChild.textContent="Send FD";
+    const sendActions=document.createElement("div");
+    sendActions.className="send-actions";
+    classicButton.replaceWith(sendActions);
+    sendActions.append(classicButton,fdButton);
+    document.querySelector("#channels").append(fragment);
+    this.element.querySelector(".connect").addEventListener("click",()=>{
+      if(this.phase==="connected"){
+        if(this.port)autoConnectAttempted.add(this.port);
+        this.disconnect();
+      }else this.connect();
+    });
+    this.element.querySelector(".transmit").addEventListener("submit",event=>{event.preventDefault();this.send(event.submitter ? event.submitter.dataset.sendMode==="fd" : this.settings().fd);});
+    for(const input of this.element.querySelectorAll(".nominal,.data-rate,.mode,.extended,.identifier,.payload-input"))input.addEventListener("input",()=>{
+      this.update();
+      const output=this.element.querySelector(".channel-message");
+      if(this.validationError){this.message(this.validationError,true);output.dataset.validation="true";}
+      else if(output.dataset.validation){this.message("");delete output.dataset.validation;}
+    });
+    this.update();
+  }
+  settings(){return {nominalRate:Number(this.element.querySelector(".nominal").value),dataRate:Number(this.element.querySelector(".data-rate").value),fd:this.element.querySelector(".mode:checked").value==="fd",extended:this.element.querySelector(".extended").checked,identifier:this.element.querySelector(".identifier").value,payload:this.element.querySelector(".payload-input").value};}
+  message(text,error=false){const output=this.element.querySelector(".channel-message");output.textContent=text;output.classList.toggle("error",error);}
+  update(){
+    const busy=this.phase!=="disconnected";
+    const connected=this.phase==="connected";
+    const configuring=["connecting","closing"].includes(this.phase)||this.sending||this.applying;
+    this.element.querySelector(".port-select").disabled=busy||!supported;
+    this.element.querySelector(".nominal").disabled=configuring;
+    this.element.querySelector(".data-rate").disabled=configuring||!this.settings().fd;
+    this.element.querySelectorAll(".mode").forEach(input=>input.disabled=configuring);
+    const dataRate=this.settings().dataRate;
+    const rateWarning=this.element.querySelector(".rate-warning");
+    rateWarning.hidden=dataRate<=5000000;
+    rateWarning.textContent=dataRate>8000000?
+      "10 Mbit/s is an experimental firmware override, beyond the MCU SDK and fitted TJA1462A 8 Mbit/s declarations. It may not work on this board. Submitted does not confirm CAN delivery.":
+      "8 Mbit/s requires updated firmware and the fitted TJA1462A with VCC 4.75-5.25 V and a validated bus. Current high-rate operation is under diagnosis; Submitted does not confirm CAN delivery.";
+    const changed=connected&&configurationKey(this.settings())!==this.submittedConfiguration;
+    this.element.querySelector(".apply-config").disabled=!connected||configuring||!changed;
+    const configurationStatus=this.element.querySelector(".configuration-status");
+    configurationStatus.textContent=this.applying?"Submitting...":!connected?"Not submitted":changed?"Pending changes":"Submitted";
+    configurationStatus.classList.toggle("pending",changed);
+    const button=this.element.querySelector(".connect");
+    button.disabled=!supported||["connecting","closing"].includes(this.phase);
+    button.classList.toggle("connected",connected);
+    button.querySelector("span").textContent=connected?"Disconnect":this.phase==="connecting"?"Opening...":this.phase==="closing"?"Closing...":"Connect";
+    button.querySelector("use").setAttribute("href",connected?"#i-unplug":"#i-plug");
+    this.element.querySelector(".status-text").textContent=connected?"Open":this.phase==="connecting"?"Connecting":this.phase==="closing"?"Closing":"Disconnected";
+    this.element.querySelector(".channel-status .dot").classList.toggle("online",connected);
+    let valid=true;let frame;this.validationError="";
+    try {frame=encodeFrame({...this.settings(),fd:true});this.element.querySelector(".dlc").textContent=frame.dlc;this.element.querySelector(".bytes").textContent=frame.length;this.element.querySelector(".payload-input").removeAttribute("aria-invalid");}
+    catch(error) {valid=false;this.validationError=error.message;this.element.querySelector(".dlc").textContent="--";this.element.querySelector(".bytes").textContent="--";this.element.querySelector(".payload-input").setAttribute("aria-invalid","true");}
+    this.element.querySelectorAll(".send").forEach(button=>{
+      button.disabled=!connected||this.sending||this.applying||!valid||(button.dataset.sendMode==="classic"&&frame.length>8);
+    });
+    updateGlobalState();
+  }
+  async connect(preferredPort=null){
+    if(!supported||this.phase!=="disconnected")return;
+    this.phase="connecting";this.stopping=false;const epoch=++this.epoch;this.update();this.message("");
+    let port;
+    try {
+      port=preferredPort||ports.get(this.element.querySelector(".port-select").value);
+      if(!port)port=await serial.requestPort({filters:[{usbVendorId:0x1fc9,usbProductId:0x00a3},{usbVendorId:0x1fc9,usbProductId:0x0094}]});
+      if(channels.some(other=>other!==this&&other.port===port))throw new Error("This CDC port is already assigned to the other channel.");
+      if(epoch!==this.epoch)return;
+      autoConnectAttempted.add(port);
+      disconnectedPorts.delete(port);
+      this.port=port;this.element.querySelector(".port-select").value=addPort(port);refreshPortOptions();
+      await port.open({baudRate:115200,bufferSize:4096,flowControl:"none"});
+      if(epoch!==this.epoch){await port.close().catch(()=>{});return;}
+      this.opened=true;
+      await port.setSignals({dataTerminalReady:true,requestToSend:true});
+      if(epoch!==this.epoch)return;
+      if(!port.readable||!port.writable)throw new Error("The CDC data streams are unavailable.");
+      this.writer=port.writable.getWriter();
+      this.readTask=this.readLoop(port);
+      const identity=await this.queryIdentity();
+      if(epoch!==this.epoch)return;
+      if(identity!==null&&identity!==this.index){
+        preferredChannels.set(port,identity);
+        autoConnectAttempted.delete(port);
+        await this.disconnect(`That port is physical CAN${identity}; it reconnects in the CAN${identity} panel when that panel is free.`);
+        return;
+      }
+      if(!await this.submitConfiguration(this.settings(),epoch))return;
+      preferredChannels.set(port,this.index);
+      refreshPortOptions();
+      this.phase="connected";
+      if(identity===null)this.message("Configuration submitted. Physical channel not verified: firmware did not answer the identity query.",true);
+      else this.message(`Configuration submitted. Verified physical CAN${identity}.`);
+      this.update();
+      if(!preferredPort)discoverPorts().catch(()=>{});
+    } catch(error) {
+      const cancelled=error?.name==="NotFoundError";
+      await this.disconnect(cancelled?"Port selection cancelled.":`Connection failed: ${error.message}`,!cancelled);
+    }
+  }
+  async queryIdentity(){
+    const reply=new Promise(resolve=>{this.identityWaiter=resolve;});
+    try{
+      await withTimeout(this.writer.write(encoder.encode("?")),3000,"Identity query write timed out.");
+      return await Promise.race([reply,new Promise(resolve=>setTimeout(()=>resolve(null),1000))]);
+    }finally{this.identityWaiter=null;}
+  }
+  async readLoop(port){
+    const decoder=new ReportDecoder();
+    decoder.onIdentity=identity=>this.identityWaiter?.(identity);
+    let failure="Serial stream ended.";
+    try {
+      this.reader=port.readable.getReader();
+      while(!this.stopping){
+        const {value,done}=await this.reader.read();
+        if(done)break;
+        if(value&&!this.stopping){
+          const before=decoder.invalid;
+          for(const frame of decoder.feed(value))appendRecord(this,"Rx",frame);
+          this.invalidReports+=decoder.invalid-before;scheduleTrace();
+        }
+      }
+    }catch(error){failure=`Serial read failed: ${error.message}`;}
+    finally{
+      if(this.reader){this.reader.releaseLock();this.reader=null;}
+      if(!this.stopping&&this.port===port)queueMicrotask(()=>this.disconnect(failure,true));
+    }
+  }
+  async disconnect(reason="Port closed.",error=false){
+    if(this.closeTask)return this.closeTask;
+    this.phase="closing";this.stopping=true;++this.epoch;this.update();
+    this.closeTask=this.closePort();
+    try{await this.closeTask;}
+    finally{this.closeTask=null;this.phase="disconnected";this.message(reason,error);this.update();refreshPortOptions();discoverPorts().catch(()=>{});}
+  }
+  async closePort(){
+    const port=this.port;
+    if(this.opened&&port){try{await port.setSignals({dataTerminalReady:false,requestToSend:false});}catch{}}
+    if(this.reader){try{await this.reader.cancel();}catch{}}
+    if(this.readTask){try{await this.readTask;}catch{}this.readTask=null;}
+    if(this.writer){try{await this.writer.abort();}catch{}try{this.writer.releaseLock();}catch{}this.writer=null;}
+    if(this.opened&&port){try{await port.close();}catch{}}
+    this.opened=false;this.port=null;this.sending=false;this.configuredFd=null;this.submittedConfiguration=null;this.applying=false;
+  }
+  async submitConfiguration(settings,epoch){
+    await withTimeout(this.writer.write(encoder.encode(encodeConfiguration(settings))),3000,"Configuration write timed out.");
+    if(epoch!==this.epoch)return false;
+    this.configuredFd=settings.fd;
+    this.submittedConfiguration=configurationKey(settings);
+    return true;
+  }
+  async applyConfiguration(){
+    if(this.phase!=="connected"||this.sending||this.applying)return;
+    const settings=this.settings();
+    try{encodeConfiguration(settings);}catch(error){this.message(error.message,true);return;}
+    const epoch=this.epoch;this.applying=true;this.update();
+    try{
+      if(await this.submitConfiguration(settings,epoch))this.message(`Configuration submitted: ${settings.nominalRate} / ${settings.dataRate} bit/s (${settings.fd?"CAN FD":"Classic CAN"}).`);
+    }catch(error){if(epoch===this.epoch)await this.disconnect(`Configuration failed: ${error.message}`,true);}
+    finally{if(epoch===this.epoch){this.applying=false;this.update();}}
+  }
+  async send(fd=this.settings().fd){
+    if(this.phase!=="connected"||this.sending||this.applying)return;
+    const settings={...this.settings(),fd};
+    let frame;
+    try{frame=encodeFrame(settings);}catch(error){this.message(error.message,true);return;}
+    const epoch=this.epoch;this.sending=true;this.update();
+    try{
+      if(this.submittedConfiguration!==configurationKey(settings)){
+        if(!await this.submitConfiguration(settings,epoch))return;
+      }
+      this.element.querySelector(`.mode[value="${fd?"fd":"classic"}"]`).checked=true;
+      await withTimeout(this.writer.write(encoder.encode(frame.wire)),3000,"Serial write timed out.");
+      if(epoch===this.epoch){appendRecord(this,"Tx",frame);this.message(`Frame submitted to CDC (${fd?"CAN FD":"Classic CAN"}).`);}
+    }catch(error){if(epoch===this.epoch)await this.disconnect(`Send failed: ${error.message}`,true);}
+    finally{if(epoch===this.epoch){this.sending=false;this.update();}}
+  }
+}
+
+channels.push(new Channel(0),new Channel(1));
+for(const channel of channels)channel.update();
+document.querySelectorAll("[data-trace-channel]").forEach(button=>button.addEventListener("click",()=>{traceChannel=button.dataset.traceChannel;document.querySelectorAll("[data-trace-channel]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));renderTrace();}));
+document.querySelector("#direction-filter").addEventListener("change",renderTrace);
+document.querySelector("#trace-search").addEventListener("input",renderTrace);
+document.querySelector("#pause-trace").addEventListener("click",()=>{
+  displayPaused=!displayPaused;
+  const button=document.querySelector("#pause-trace");button.setAttribute("aria-pressed",String(displayPaused));button.title=button.ariaLabel=displayPaused?"Resume display":"Pause display";button.querySelector("use").setAttribute("href",displayPaused?"#i-play":"#i-pause");
+  document.querySelector("#trace-state").classList.toggle("paused",displayPaused);document.querySelector("#trace-state span:last-child").textContent=displayPaused?"PAUSED":"LIVE";
+  if(!displayPaused)renderTrace();
+});
+document.querySelector("#clear-trace").addEventListener("click",()=>{records=[];renderTrace();});
+document.querySelector("#export-trace").addEventListener("click",()=>{
+  const url=URL.createObjectURL(new Blob(["\uFEFF",makeCsv(filteredRecords())],{type:"text/csv;charset=utf-8"}));
+  const link=document.createElement("a");link.href=url;link.download=`mcx-can-${new Date().toISOString().replace(/[:.]/g,"-")}.csv`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+document.querySelector("#refresh-ports").disabled=!supported;
+document.querySelector("#refresh-ports").addEventListener("click",refreshPorts);
+if(supported){
+  serial.addEventListener("disconnect",event=>{
+    const port=event.port||event.target;
+    if(!port?.getInfo)return;
+    disconnectedPorts.add(port);autoConnectAttempted.add(port);
+    for(const channel of channels)if(channel.port===port)channel.disconnect("USB device disconnected.",true);
+    const id=portIds.get(port);if(id)ports.delete(id);refreshPortOptions();
+  });
+  serial.addEventListener("connect",event=>{
+    const port=event.port||event.target;
+    if(port?.getInfo){disconnectedPorts.delete(port);autoConnectAttempted.delete(port);}
+    discoverPorts().catch(()=>{});
+  });
+  discoverPorts().catch(error=>{document.querySelector("#support-message").hidden=false;document.querySelector("#support-message").textContent=`Serial permissions unavailable: ${error.message}`;});
+}else{
+  const message=document.querySelector("#support-message");message.hidden=false;message.textContent=window.isSecureContext?"Web Serial is unavailable. Open this file in desktop Chrome or Edge.":"Serial access requires a secure context: localhost or HTTPS.";
+}
+document.querySelector("#context-state").textContent=`${window.isSecureContext?"SECURE CONTEXT":"INSECURE CONTEXT"} / ${serial?"WEB SERIAL":"NO SERIAL API"}`;
+window.addEventListener("beforeunload",event=>{if(channels.some(channel=>channel.phase!=="disconnected")){event.preventDefault();event.returnValue="";}});
+renderTrace();
+window.MCXUSBtoCAN=Object.freeze({DLC_LENGTHS,encodeConfiguration,configurationKey,encodeFrame,decodeReport,ReportDecoder,makeCsv,channels});
+</script>
+<template id="icon-license">Lucide icons. ISC License. Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. https://lucide.dev/license</template>
+</body>
+</html>

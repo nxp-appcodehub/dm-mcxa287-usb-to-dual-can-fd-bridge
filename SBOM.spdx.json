@@ -1,0 +1,52 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-11-03T02:55:09Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.28"
+  },
+  "name": "dm-mcxa287-usb-to-dual-can-fd-bridge",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/090e7e31-800b-475b-8cf0-26dff19d88da",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-090e7e31-800b-475b-8cf0-26dff19d88da",
+      "name": "dm-mcxa287-usb-to-dual-can-fd-bridge",
+      "versionInfo": "1.0",
+      "licenseConcluded": "(BSD-3-Clause)",
+      "licenseDeclared": "(BSD-3-Clause)",
+      "downloadLocation": "https://github.com/nxp-appcodehub/dm-mcxa287-usb-to-dual-can-fd-bridge",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-ea4329e7-c978-423c-a5f4-6238351584ec---1ffe6406-89b4-415b-9902-0d6549960424",
+      "name": "ARM-software/CMSIS_6",
+      "versionInfo": "v6.1.0",
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: ARM-software/CMSIS_6",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-090e7e31-800b-475b-8cf0-26dff19d88da"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-090e7e31-800b-475b-8cf0-26dff19d88da",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-1ffe6406-89b4-415b-9902-0d6549960424"
+    }
+  ]
+}
